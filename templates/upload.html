@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corn AI - Upload</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-success" href="/">🌽 AgriDrone</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/upload">Upload</a></li>
+        <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  <!-- Page Content -->
+  <div class="page-content">
+    <section class="container py-5 text-center">
+      <h2 class="fw-bold mb-4">Upload an Image</h2>
+      <form action="/detect" method="post" enctype="multipart/form-data" class="p-4 border rounded shadow-sm bg-light">
+        <div class="mb-3 text-start">
+          <label for="file" class="form-label fw-semibold">Choose a corn image to analyze</label>
+          <input type="file" id="file" name="file" accept="image/*" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-success">Analyze</button>
+      </form>
+
+      <h4>Results:</h4>
+<div class="list-group" role="list">
+  {% for pred in result.predictions %}
+    <div class="list-group-item" role="listitem">
+      <strong>{{ pred.class }}</strong> - Confidence: {{ pred.confidence }}%
+    </div>
+  {% endfor %}
+</div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 Corn AI Disease Detection. All rights reserved.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
