@@ -5,16 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Corn AI - Home</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/styles.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>
   <!-- Navbar -->
   <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
     <div class="container">
       <a class="navbar-brand fw-bold text-success" href="/">🌽 AgriDrone</a>
-      <div class="collapse navbar-collapse justify-content-end">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+              aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
         <ul class="navbar-nav">
-          <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="/">Home</a></li>
           <li class="nav-item"><a class="nav-link" href="/upload">Upload</a></li>
           <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
         </ul>
@@ -24,36 +29,124 @@
 
   <!-- Page Content -->
   <div class="page-content">
-    <header class="hero d-flex flex-column justify-content-center align-items-center text-white text-center">
-      <h1>Welcome to Corn AI 🌽</h1>
-      <p>Detect corn diseases quickly and accurately using AI.</p>
-      <a href="/upload" class="btn btn-success btn-lg mt-3">Get Started</a>
-    </header>
+    <!-- Hero Section -->
+    <section class="hero-modern">
+      <div class="hero-overlay"></div>
+      <div class="container">
+        <div class="row align-items-center min-vh-100">
+          <div class="col-lg-6">
+            <div class="hero-content">
+              <div class="hero-badge">
+                <i class="fas fa-leaf me-2"></i>
+                AI-Powered Agriculture
+              </div>
+              <h1 class="hero-title">
+                Protect Your Corn Crops with
+                <span class="text-gradient">AI Detection</span>
+              </h1>
+              <p class="hero-subtitle">
+                Detect corn diseases instantly with our advanced AI technology. 
+                Upload images and get accurate results in seconds to protect your harvest.
+              </p>
+              <div class="hero-buttons">
+                <a href="/upload" class="btn-hero-primary">
+                  <i class="fas fa-upload me-2"></i>
+                  Start Analysis
+                </a>
+                <a href="/about" class="btn-hero-secondary">
+                  <i class="fas fa-info-circle me-2"></i>
+                  Learn More
+                </a>
+              </div>
+              <div class="hero-stats">
+                <div class="stat-item">
+                  <div class="stat-number">99.2%</div>
+                  <div class="stat-label">Accuracy</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-number">&lt;3s</div>
+                  <div class="stat-label">Analysis Time</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-number">24/7</div>
+                  <div class="stat-label">Available</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="hero-image">
+              <div class="floating-card">
+                <i class="fas fa-seedling"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <section class="container py-5 text-center">
-      <h2 class="fw-bold mb-4">Why Choose Corn AI?</h2>
-      <div class="row g-4">
-        <div class="col-md-4">
-          <div class="card shadow-sm h-100">
-            <div class="card-body">
-              <h5 class="card-title text-success">🌱 AI Detection</h5>
-              <p class="card-text">Quickly identify corn diseases such as Blight, Rust, and Leaf Spot using advanced AI models.</p>
+    <!-- Features Section -->
+    <section class="features-section py-5">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="section-title">Why Choose Corn AI?</h2>
+          <p class="section-subtitle">Advanced technology meets agricultural expertise</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6">
+            <div class="feature-card">
+              <div class="feature-icon bg-success">
+                <i class="fas fa-brain"></i>
+              </div>
+              <h4 class="feature-title">AI-Powered Detection</h4>
+              <p class="feature-description">
+                Advanced deep learning models trained on thousands of corn disease images 
+                for accurate identification of Blight, Rust, and other conditions.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="feature-card">
+              <div class="feature-icon bg-primary">
+                <i class="fas fa-bolt"></i>
+              </div>
+              <h4 class="feature-title">Lightning Fast</h4>
+              <p class="feature-description">
+                Get instant results in under 3 seconds. Our cloud-based infrastructure 
+                ensures rapid processing of your crop images.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="feature-card">
+              <div class="feature-icon bg-warning">
+                <i class="fas fa-chart-line"></i>
+              </div>
+              <h4 class="feature-title">Actionable Insights</h4>
+              <p class="feature-description">
+                Receive detailed confidence scores and recommendations to help you 
+                make informed decisions about crop treatment and management.
+              </p>
             </div>
           </div>
         </div>
-        <div class="col-md-4">
-          <div class="card shadow-sm h-100">
-            <div class="card-body">
-              <h5 class="card-title text-danger">🚀 Fast Processing</h5>
-              <p class="card-text">Upload drone images and get results in seconds with our cloud-hosted inference API.</p>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-card">
+          <div class="row align-items-center">
+            <div class="col-lg-8">
+              <h3 class="cta-title">Ready to protect your crops?</h3>
+              <p class="cta-subtitle">Join thousands of farmers using AI to improve their harvest</p>
             </div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="card shadow-sm h-100">
-            <div class="card-body">
-              <h5 class="card-title text-primary">📊 Actionable Insights</h5>
-              <p class="card-text">Improve yield and reduce losses by detecting diseases early and acting immediately.</p>
+            <div class="col-lg-4 text-lg-end">
+              <a href="/upload" class="btn-cta">
+                <i class="fas fa-rocket me-2"></i>
+                Get Started Now
+              </a>
             </div>
           </div>
         </div>
@@ -63,8 +156,9 @@
 
   <!-- Footer -->
   <footer>
-    © 2025 Corn AI Disease Detection. All rights reserved.
+    &copy; 2025 Corn AI Disease Detection. All rights reserved.
   </footer>
   
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

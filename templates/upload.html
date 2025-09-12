@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Corn AI - Upload</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/styles.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>
 <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
@@ -27,32 +28,224 @@
 
   <!-- Page Content -->
   <div class="page-content">
-    <section class="container py-5 text-center">
-      <h2 class="fw-bold mb-4">Upload an Image</h2>
-      <form action="/detect" method="post" enctype="multipart/form-data" class="p-4 border rounded shadow-sm bg-light">
-        <div class="mb-3 text-start">
-          <label for="file" class="form-label fw-semibold">Choose a corn image to analyze</label>
-          <input type="file" id="file" name="file" accept="image/*" class="form-control" required>
+    <div class="container py-5">
+      <!-- Header Section -->
+      <div class="text-center mb-5">
+        <div class="upload-header-icon mb-3">
+          <i class="fas fa-seedling"></i>
         </div>
-        <button type="submit" class="btn btn-success">Analyze</button>
-      </form>
+        <h1 class="display-5 fw-bold text-success mb-3">AI Corn Disease Detection</h1>
+        <p class="lead text-muted">Upload your corn leaf image for instant disease analysis</p>
+      </div>
 
-      <h4>Results:</h4>
-<div class="list-group" role="list">
-  {% for pred in result.predictions %}
-    <div class="list-group-item" role="listitem">
-      <strong>{{ pred.class }}</strong> - Confidence: {{ pred.confidence }}%
+      <!-- Upload Section -->
+      <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-6">
+          <div class="upload-card">
+            <form action="/detect" method="post" enctype="multipart/form-data" id="uploadForm">
+              <!-- Drag & Drop Area -->
+              <div class="upload-zone" id="uploadZone">
+                <div class="upload-zone-content">
+                  <div class="upload-icon mb-3">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                  </div>
+                  <h4 class="upload-title">Drop your corn image here</h4>
+                  <p class="upload-subtitle text-muted">or click to browse files</p>
+                  <input type="file" id="file" name="file" accept="image/*" class="file-input" required>
+                  <div class="upload-formats mt-3">
+                    <small class="text-muted">Supports: JPG, PNG, WEBP (Max 10MB)</small>
+                  </div>
+                </div>
+                <div class="upload-preview" id="uploadPreview" style="display: none;">
+                  <img id="previewImage" src="" alt="Preview">
+                  <div class="preview-overlay">
+                    <button type="button" class="btn-remove" id="removeImage">
+                      <i class="fas fa-times"></i>
+                    </button>
+                  </div>
+                  <div class="preview-info">
+                    <span id="fileName"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Submit Button -->
+              <div class="text-center mt-4">
+                <button type="submit" class="btn-analyze" id="analyzeBtn" disabled>
+                  <span class="btn-text">
+                    <i class="fas fa-microscope me-2"></i>
+                    Analyze Disease
+                  </span>
+                  <span class="btn-loading" style="display: none;">
+                    <i class="fas fa-spinner fa-spin me-2"></i>
+                    Analyzing...
+                  </span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Section -->
+      {% if result and result.predictions %}
+      <div class="row justify-content-center mt-5">
+        <div class="col-lg-8 col-xl-6">
+          <div class="results-card">
+            <div class="results-header">
+              <h3 class="results-title">
+                <i class="fas fa-chart-line me-2"></i>
+                Analysis Results
+              </h3>
+            </div>
+            <div class="results-body">
+              {% for pred in result.predictions %}
+              <div class="result-item">
+                <div class="result-info">
+                  <div class="result-disease">
+                    {% if pred.class == 'Healthy' %}
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                    {% else %}
+                    <i class="fas fa-exclamation-triangle text-warning me-2"></i>
+                    {% endif %}
+                    {{ pred.class }}
+                  </div>
+                  <div class="result-confidence">
+                    Confidence: {{ pred.confidence }}%
+                  </div>
+                </div>
+                <div class="confidence-bar">
+                  <div class="confidence-fill" data-confidence="{{ pred.confidence }}"></div>
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+            <div class="results-footer">
+              <a href="/upload" class="btn btn-outline-success">
+                <i class="fas fa-redo me-2"></i>
+                Analyze Another Image
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+
+      {% if result and result.error %}
+      <div class="row justify-content-center mt-5">
+        <div class="col-lg-8 col-xl-6">
+          <div class="alert alert-danger">
+            <i class="fas fa-exclamation-circle me-2"></i>
+            Error: {{ result.error }}
+          </div>
+        </div>
+      </div>
+      {% endif %}
     </div>
-  {% endfor %}
-</div>
-    </section>
   </div>
 
   <!-- Footer -->
   <footer>
-    © 2025 Corn AI Disease Detection. All rights reserved.
+    &copy; 2025 Corn AI Disease Detection. All rights reserved.
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const uploadZone = document.getElementById('uploadZone');
+      const fileInput = document.getElementById('file');
+      const uploadForm = document.getElementById('uploadForm');
+      const analyzeBtn = document.getElementById('analyzeBtn');
+      const uploadPreview = document.getElementById('uploadPreview');
+      const previewImage = document.getElementById('previewImage');
+      const fileName = document.getElementById('fileName');
+      const removeBtn = document.getElementById('removeImage');
+      const uploadContent = document.querySelector('.upload-zone-content');
+      
+      // Drag and drop functionality
+      uploadZone.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        uploadZone.classList.add('dragover');
+      });
+      
+      uploadZone.addEventListener('dragleave', function(e) {
+        e.preventDefault();
+        uploadZone.classList.remove('dragover');
+      });
+      
+      uploadZone.addEventListener('drop', function(e) {
+        e.preventDefault();
+        uploadZone.classList.remove('dragover');
+        
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+          handleFileSelect(files[0]);
+        }
+      });
+      
+      // File input change
+      fileInput.addEventListener('change', function(e) {
+        if (e.target.files.length > 0) {
+          handleFileSelect(e.target.files[0]);
+        }
+      });
+      
+      // Handle file selection
+      function handleFileSelect(file) {
+        if (!file.type.startsWith('image/')) {
+          alert('Please select an image file');
+          return;
+        }
+        
+        if (file.size > 10 * 1024 * 1024) {
+          alert('File size must be less than 10MB');
+          return;
+        }
+        
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          previewImage.src = e.target.result;
+          fileName.textContent = file.name;
+          uploadContent.style.display = 'none';
+          uploadPreview.style.display = 'block';
+          analyzeBtn.disabled = false;
+        };
+        reader.readAsDataURL(file);
+      }
+      
+      // Remove image
+      removeBtn.addEventListener('click', function() {
+        fileInput.value = '';
+        uploadContent.style.display = 'block';
+        uploadPreview.style.display = 'none';
+        analyzeBtn.disabled = true;
+      });
+      
+      // Form submission
+      uploadForm.addEventListener('submit', function(e) {
+        if (!fileInput.files || fileInput.files.length === 0) {
+          e.preventDefault();
+          alert('Please select an image to analyze');
+          return;
+        }
+        
+        // Show loading state
+        analyzeBtn.classList.add('loading');
+        analyzeBtn.querySelector('.btn-text').style.display = 'none';
+        analyzeBtn.querySelector('.btn-loading').style.display = 'inline';
+        analyzeBtn.disabled = true;
+      });
+      
+      // Set confidence bar widths
+      const confidenceFills = document.querySelectorAll('.confidence-fill');
+      confidenceFills.forEach(function(fill) {
+        const confidence = fill.getAttribute('data-confidence');
+        if (confidence) {
+          fill.style.width = confidence + '%';
+        }
+      });
+    });
+  </script>
 </body>
 </html>

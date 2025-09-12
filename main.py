@@ -16,7 +16,7 @@ templates = Jinja2Templates(directory="templates")
 # Initialize Inference API client
 CLIENT = InferenceHTTPClient(
     api_url="https://serverless.roboflow.com",
-    api_key="E7uRkyk7iBtHqTqZEw6C"
+    api_key=os.getenv("ROBOFLOW_API_KEY", "E7uRkyk7iBtHqTqZEw6C")
 )
 
 MODEL_ID = "corn-disease-detection-iqmao/4"

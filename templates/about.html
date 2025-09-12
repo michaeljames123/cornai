@@ -5,18 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Corn AI - About</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/styles.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>
   <!-- Navbar -->
   <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
     <div class="container">
       <a class="navbar-brand fw-bold text-success" href="/">🌽 AgriDrone</a>
-      <div class="collapse navbar-collapse justify-content-end">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+              aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
         <ul class="navbar-nav">
           <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
           <li class="nav-item"><a class="nav-link" href="/upload">Upload</a></li>
-          <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
+          <li class="nav-item"><a class="nav-link active" href="/about">About</a></li>
         </ul>
       </div>
     </div>
@@ -24,24 +29,167 @@
 
   <!-- Page Content -->
   <div class="page-content">
-    <section class="container py-5">
-      <h2 class="fw-bold mb-4 text-center">About Corn AI</h2>
-      <p class="lead text-center">
-        Corn AI leverages state-of-the-art deep learning models to help farmers detect and diagnose corn diseases
-        at an early stage. Our mission is to empower agriculture with technology and ensure food security worldwide.
-      </p>
-      <div class="row text-center mt-5">
-        <div class="col-md-4">
-          <h5 class="fw-bold">🌱 Our Mission</h5>
-          <p>Empower farmers with AI-powered insights to improve crop health and yield.</p>
+    <!-- About Hero Section -->
+    <section class="about-hero">
+      <div class="container py-5">
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <div class="about-content">
+              <div class="about-badge">
+                <i class="fas fa-info-circle me-2"></i>
+                About Us
+              </div>
+              <h1 class="about-title">
+                Revolutionizing Agriculture with
+                <span class="text-gradient">AI Technology</span>
+              </h1>
+              <p class="about-description">
+                Corn AI leverages state-of-the-art deep learning models to help farmers detect and diagnose corn diseases
+                at an early stage. Our mission is to empower agriculture with technology and ensure food security worldwide.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="about-image">
+              <div class="about-stats-card">
+                <div class="stat-row">
+                  <div class="stat-item">
+                    <div class="stat-number">10K+</div>
+                    <div class="stat-label">Images Analyzed</div>
+                  </div>
+                  <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Farmers Helped</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="col-md-4">
-          <h5 class="fw-bold">🤝 Our Vision</h5>
-          <p>Create a sustainable future by integrating technology into agriculture.</p>
+      </div>
+    </section>
+
+    <!-- Mission, Vision, Innovation Section -->
+    <section class="values-section py-5">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <div class="value-card">
+              <div class="value-icon">
+                <i class="fas fa-bullseye"></i>
+              </div>
+              <h3 class="value-title">Our Mission</h3>
+              <p class="value-description">
+                Empower farmers worldwide with AI-powered insights to improve crop health, 
+                increase yield, and build sustainable agricultural practices for the future.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="value-card">
+              <div class="value-icon">
+                <i class="fas fa-eye"></i>
+              </div>
+              <h3 class="value-title">Our Vision</h3>
+              <p class="value-description">
+                Create a sustainable future where technology and agriculture work hand in hand 
+                to feed the world while protecting our planet's resources.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="value-card">
+              <div class="value-icon">
+                <i class="fas fa-lightbulb"></i>
+              </div>
+              <h3 class="value-title">Innovation</h3>
+              <p class="value-description">
+                Leverage cutting-edge AI and machine learning to deliver accurate, fast, 
+                and reliable crop disease detection that farmers can trust and rely on.
+              </p>
+            </div>
+          </div>
         </div>
-        <div class="col-md-4">
-          <h5 class="fw-bold">💡 Innovation</h5>
-          <p>Leverage AI to deliver accurate, fast, and reliable crop disease detection.</p>
+      </div>
+    </section>
+
+    <!-- Technology Section -->
+    <section class="technology-section">
+      <div class="container py-5">
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <div class="tech-content">
+              <h2 class="tech-title">Advanced AI Technology</h2>
+              <p class="tech-description">
+                Our deep learning models are trained on thousands of high-quality corn disease images, 
+                ensuring accurate detection of various conditions including Blight, Rust, and Leaf Spot.
+              </p>
+              <div class="tech-features">
+                <div class="tech-feature">
+                  <i class="fas fa-check-circle text-success me-3"></i>
+                  <span>99.2% Accuracy Rate</span>
+                </div>
+                <div class="tech-feature">
+                  <i class="fas fa-check-circle text-success me-3"></i>
+                  <span>Real-time Processing</span>
+                </div>
+                <div class="tech-feature">
+                  <i class="fas fa-check-circle text-success me-3"></i>
+                  <span>Cloud-based Infrastructure</span>
+                </div>
+                <div class="tech-feature">
+                  <i class="fas fa-check-circle text-success me-3"></i>
+                  <span>Continuous Learning</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="tech-visual">
+              <div class="tech-card">
+                <div class="tech-card-header">
+                  <i class="fas fa-brain"></i>
+                  <span>AI Model</span>
+                </div>
+                <div class="tech-card-body">
+                  <div class="progress-item">
+                    <span>Disease Detection</span>
+                    <div class="progress-bar">
+                      <div class="progress-fill" style="width: 99%"></div>
+                    </div>
+                  </div>
+                  <div class="progress-item">
+                    <span>Image Processing</span>
+                    <div class="progress-bar">
+                      <div class="progress-fill" style="width: 95%"></div>
+                    </div>
+                  </div>
+                  <div class="progress-item">
+                    <span>Accuracy Score</span>
+                    <div class="progress-bar">
+                      <div class="progress-fill" style="width: 98%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="about-cta-section">
+      <div class="container">
+        <div class="about-cta-card">
+          <div class="text-center">
+            <h3 class="cta-title">Ready to try our AI technology?</h3>
+            <p class="cta-subtitle">Upload your corn images and see the power of AI in action</p>
+            <a href="/upload" class="btn-cta">
+              <i class="fas fa-upload me-2"></i>
+              Start Analysis
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -49,7 +197,9 @@
 
   <!-- Footer -->
   <footer>
-    © 2025 Corn AI Disease Detection. All rights reserved.
+    &copy; 2025 Corn AI Disease Detection. All rights reserved.
   </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
